@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Двойная Реальность | Инициация</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js" ></script>
+    <style>
+        body { background: #0a0a0f; color: #f0f0f0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        .hidden { display: none !important; }
+        .card-glow:hover { box-shadow: 0 0 25px rgba(99, 102, 241, 0.3); }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .column-name { background: linear-gradient(135deg, #1e0a1e 0%, #3a0b2e 100%); border-left: 4px solid #c026d3; }
+        .column-rating { background: linear-gradient(135deg, #0a1529 0%, #152642 100%); border-left: 4px solid #3b82f6; }
+        .admin-shine { background: linear-gradient(90deg, #1e0a1e, #3a0b2e, #0a1529, #152642, #1e0a1e); background-size: 400% 400%; animation: adminShine 8s ease infinite; }
+        @keyframes adminShine { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    </style>
+</head>
+<body class="min-h-screen p-4">
+    <div id="app-container" class="max-w-6xl mx-auto">
+        <!-- ЭКРАН 1: ВВОД НИКА И КЛЮЧА СОЗДАТЕЛЯ -->
+        <div id="screen-nickname" class="flex flex-col items-center justify-center min-h-[80vh] fade-in">
+            <div class="text-center mb-10">
+                <h1 class="text-5xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-purple-600 via-blue-500 to-purple-600 bg-clip-text text-transparent">
+                    ДВОЙНАЯ РЕАЛЬНОСТЬ
+                </h1>
+                <p class="text-gray-400 text-lg">Твой выбор определит не итог, а тебя самого.</p>
+                <p class="text-gray-600 text-sm mt-2">v1.0 "Инициация"</p>
+            </div>
+            <div class="w-full max-w-md space-y-6">
+                <div>
+                    <input type="text" id="nicknameInput"
+                           class="w-full p-4 bg-gray-900 border-2 border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition text-center text-lg"
+                           placeholder="ВВЕДИ СВОЙ НИК"
+                           maxlength="20">
+                    <p class="text-sm text-gray-500 mt-2 text-center">От 3 до 20 символов. Это твоё имя в Реальности.</p>
+                </div>
+                <div class="relative">
+                    <input type="password" id="adminKeyInput"
+                           class="w-full p-4 bg-gray-900/50 border border-gray-800 rounded-xl text-white placeholder-gray-700 focus:outline-none focus:border-yellow-700 transition text-center text-sm"
+                           placeholder="Секретный ключ архитектора (опционально)">
+                    <p class="text-xs text-gray-600 mt-2 text-center">Есть только у создателей системы.</p>
+                </div>
+                <!-- ИЗМЕНЕНИЕ: убран onclick, есть только id -->
+                <button id="submitNicknameBtn"
+                        class="w-full p-4 bg-gradient-to-r from-blue-700 to-purple-700 hover:from-blue-600 hover:to-purple-600 text-white font-bold rounded-xl transition active:scale-[0.98] shadow-lg">
+                    СОВЕРШИТЬ ВХОД <i class="fas fa-door-open ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 2: ВЫБОР ПУТИ -->
+        <div id="screen-choice" class="hidden flex-col items-center justify-center min-h-[80vh] fade-in">
+            <h2 class="text-3xl font-bold mb-2 text-center">КЕМ ТЫ БУДЕШЬ?</h2>
+            <p class="text-gray-400 mb-10 text-center">Выбор пути. Это решение окончательно.</p>
+            <div class="flex flex-col md:flex-row gap-8 w-full max-w-4xl">
+                <!-- ПУТЬ "ИМЯ" -->
+                <div class="flex-1 card-glow">
+                    <!-- ИЗМЕНЕНИЕ: убран onclick, есть только id -->
+                    <div id="card-name"
+                         class="column-name border-2 border-gray-800 rounded-2xl p-8 cursor-pointer transition-all duration-300 hover:scale-[1.02] h-full flex flex-col items-center justify-center text-center">
+                        <div class="text-6xl mb-6">🏆</div>
+                        <h3 class="text-3xl font-bold mb-4">ИМЯ</h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            Репутация. Доказательства. Честный рост.<br>
+                            <strong class="text-purple-300">Твой труд — твоя валюта.</strong>
+                        </p>
+                        <div class="text-sm text-gray-400"><i class="fas fa-user-check mr-2"></i>Для тех, кто ставит на правду</div>
+                    </div>
+                </div>
+                <!-- ПУТЬ "РЕЙТИНГ" -->
+                <div class="flex-1 card-glow">
+                    <!-- ИЗМЕНЕНИЕ: убран onclick, есть только id -->
+                    <div id="card-rating"
+                         class="column-rating border-2 border-gray-800 rounded-2xl p-8 cursor-pointer transition-all duration-300 hover:scale-[1.02] h-full flex flex-col items-center justify-center text-center">
+                        <div class="text-6xl mb-6">📊</div>
+                        <h3 class="text-3xl font-bold mb-4">РЕЙТИНГ</h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            Цифры. Активность. Видимый результат.<br>
+                            <strong class="text-blue-300">Покажи всё, что можешь.</strong>
+                        </p>
+                        <div class="text-sm text-gray-400"><i class="fas fa-chart-line mr-2"></i>Для тех, кто ловит волну</div>
+                    </div>
+                </div>
+            </div>
+            <p class="mt-12 text-gray-500 text-center max-w-lg">
+                <i class="fas fa-exclamation-triangle mr-2"></i>
+                Это не тест и не игра. Это первое решение в цепи многих.
+                Система запомнит его навсегда.
+            </p>
+        </div>
+
+        <!-- ЭКРАН 3: ТУРНИРНАЯ ТАБЛИЦА (ГЛАВНЫЙ ЭКРАН) -->
+        <div id="screen-leaderboard" class="hidden flex-col min-h-[80vh] fade-in">
+            <div class="text-center mb-10 p-6 rounded-2xl bg-gray-900/30">
+                <h2 class="text-3xl font-bold mb-2">РЕАЛЬНОСТЬ</h2>
+                <p id="user-status" class="text-gray-400 mb-4">Загрузка твоего статуса...</p>
+                <div id="admin-panel-link" class="hidden mt-4">
+                    <!-- ИЗМЕНЕНИЕ: убран onclick, событие привязано в JS -->
+                    <button class="px-6 py-3 admin-shine border border-yellow-800 text-yellow-300 rounded-xl font-bold hover:opacity-90 transition">
+                        <i class="fas fa-crown mr-2"></i> ПАНЕЛЬ АРХИТЕКТОРА
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8 w-full">
+                <div class="flex-1">
+                    <div class="column-name rounded-2xl p-6 shadow-xl">
+                        <div class="flex items-center justify-center mb-6">
+                            <div class="text-4xl mr-4">🏆</div>
+                            <div>
+                                <h3 class="text-2xl font-bold">ПУТЬ "ИМЯ"</h3>
+                                <p class="text-sm text-gray-400">Хранители репутации</p>
+                            </div>
+                        </div>
+                        <div id="list-name" class="space-y-3 max-h-[500px] overflow-y-auto pr-2">
+                            <div class="text-center p-8 text-gray-500">
+                                <i class="fas fa-spinner fa-spin text-2xl mb-4"></i><br>
+                                Загрузка воинов Имени...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1">
+                    <div class="column-rating rounded-2xl p-6 shadow-xl">
+                        <div class="flex items-center justify-center mb-6">
+                            <div class="text-4xl mr-4">📊</div>
+                            <div>
+                                <h3 class="text-2xl font-bold">ПУТЬ "РЕЙТИНГ"</h3>
+                                <p class="text-sm text-gray-400">Агенты активности</p>
+                            </div>
+                        </div>
+                        <div id="list-rating" class="space-y-3 max-h-[500px] overflow-y-auto pr-2">
+                            <div class="text-center p-8 text-gray-500">
+                                <i class="fas fa-spinner fa-spin text-2xl mb-4"></i><br>
+                                Загрузка агентов Рейтинга...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center text-gray-500 max-w-2xl mx-auto">
+                <p class="mb-4">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    Это список первых принявших вызов. Их порядок — хронология входа в систему.
+                    Не рейтинг, а история.
+                </p>
+                <p class="text-sm">
+                    Следующий патч откроет <strong class="text-gray-300">личные профили и систему заданий</strong>.
+                    Следи за обновлениями.
+                </p>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 4: АДМИН-ПАНЕЛЬ (ЗАГЛУШКА, СКРЫТ) -->
+        <div id="screen-admin" class="hidden">
+            <!-- Здесь в будущем будет админка -->
+        </div>
+    </div>
+
+    <!-- ЛОАДЕР -->
+    <div id="loader" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-50 fade-in">
+        <div class="text-center">
+            <div class="inline-block animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-blue-500 mb-6"></div>
+            <p class="text-xl text-white">Подключаюсь к реальности...</p>
+            <p class="text-sm text-gray-400 mt-2">Пожалуйста, подождите.</p>
+        </div>
+    </div>
+
+    <div class="fixed bottom-4 right-4 text-xs text-gray-700 bg-black/50 p-2 rounded hidden md:block">
+        Двойная Реальность v1.0 | Архитектор в сети
+    </div>
+<script src="test.js"></script>
+</body>
+</html>
